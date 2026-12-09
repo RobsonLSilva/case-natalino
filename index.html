@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#082c22">
+    <meta
+      name="description"
+      content="Um jogo de perguntas natalinas: escolha uma bola da árvore e teste seus conhecimentos."
+    >
+    <title>Case Natalino</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="css/styles.css">
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="game-layout" aria-label="Jogo de perguntas natalinas">
+        <header class="page-header">
+          <p class="eyebrow"><span aria-hidden="true">✦</span> Uma brincadeira para celebrar</p>
+          <h1>Case <span>Natalino</span></h1>
+          <p class="intro">
+            Escolha uma bola, responda à pergunta e descubra quanto você sabe sobre os cases apresentados.
+          </p>
+          <audio
+            id="background-music"
+            src="assets/Natal de Cavaquinho - 01 - Jingle Bells.mp3"
+            autoplay
+            loop
+            preload="auto"
+          ></audio>
+        </header>
+
+        <div class="tree-section">
+          <div class="tree-heading">
+            <h2>Sua árvore de desafios</h2>
+            <p id="progress" class="progress" aria-live="polite">0 de 21 perguntas respondidas</p>
+          </div>
+          <div class="tree-scene">
+            <span class="tree-star" aria-hidden="true">★</span>
+            <div id="tree" class="tree-board" aria-label="Árvore com 21 perguntas"></div>
+            <div class="tree-trunk" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <section id="quiz-panel" class="quiz-panel" aria-live="polite" aria-atomic="true">
+          <div class="empty-state">
+            <span class="empty-state-icon" aria-hidden="true">❄</span>
+            <h2>Uma surpresa espera por você</h2>
+            <p>Selecione qualquer bola da árvore para abrir uma pergunta.</p>
+          </div>
+        </section>
+      </section>
+    </main>
+    <p id="storage-notice" class="storage-notice" role="status" hidden></p>
+    <button
+      id="reset-game"
+      class="reset-game"
+      type="button"
+      aria-label="Reiniciar jogo e apagar o progresso salvo"
+      title="Reiniciar jogo"
+    >↻</button>
+    <button
+      id="music-toggle"
+      class="music-toggle"
+      type="button"
+      aria-label="Ativar música"
+      aria-pressed="false"
+      title="Ativar música"
+    >
+      <svg id="music-play-icon" class="music-icon" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M6 3.5v13l10-6.5z"></path>
+      </svg>
+      <svg id="music-pause-icon" class="music-icon" viewBox="0 0 20 20" aria-hidden="true" hidden>
+        <path d="M5 4h4v12H5zM11 4h4v12h-4z"></path>
+      </svg>
+    </button>
+  </body>
+</html>
